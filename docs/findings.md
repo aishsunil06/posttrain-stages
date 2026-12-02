@@ -7,6 +7,7 @@ task, the two scores, and what this scale does and does not support.
 
 ## The table
 
+<!--TABLE-->
 | stage | schema reward | field accuracy | exact object | errors by field |
 |---|---|---|---|---|
 | base (few-shot) | 0.154 | 0.200 | 0.000 ±0.000 | product 169, direction 187, magnitude 84, period 200 |
@@ -16,6 +17,7 @@ task, the two scores, and what this scale does and does not support.
 | + GRPO · grounded reward, T=1.0 | 1.000 | 0.946 | 0.790 ±0.057 | product 42, direction 1 |
 | + GRPO · grounded reward, T=1.3 | 1.000 | 0.961 | 0.845 ±0.050 | product 26, period 5 |
 | distilled from the T=1.0 grounded model | 1.000 | 0.955 | 0.820 ±0.053 | product 36 |
+<!--/TABLE-->
 
 Two columns, two different questions. `schema` is the reward the RL stages
 optimise and can be computed without labels. `field accuracy` and `exact
@@ -96,11 +98,13 @@ scores 0.9385 with a standard deviation of 0.1211 rather than 1.0000 ± 0.0000.
 
 It was not enough.
 
+<!--ARMS-->
 | GRPO arm | reward std within group | groups with zero spread | mean grad norm | exact object | vs SFT |
 |---|---|---|---|---|---|
-| schema, T=1.0 | 0.0000 | **100%** | **0.0** | 0.785 | p = 1.000 (0 pairs differ) |
-| grounded, T=1.0 | 0.0058 | 92.3% | 0.47 | 0.790 | p = 1.000 |
-| grounded, T=1.3 | 0.0441 | 71.0% | 0.53 | **0.845** | **p = 0.0075** |
+| schema, T=1.0 | 0.0000 | 100.0% | 0.00 | 0.785 | p = 1.000 (0 pairs differ) |
+| grounded, T=1.0 | 0.0058 | 92.3% | 0.47 | 0.790 | p = 1.0000 |
+| grounded, T=1.3 | 0.0441 | 71.0% | 0.53 | 0.845 | p = 0.0075 |
+<!--/ARMS-->
 
 The middle row is the interesting one. The reward now had room, and real
 gradients flowed — mean norm 0.47, peaking at 4.2. And it still changed
