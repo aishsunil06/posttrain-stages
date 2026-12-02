@@ -1,0 +1,18 @@
+{
+  "n": 200,
+  "schema_reward": 1.0,
+  "schema_reward_ci95": 0.0,
+  "field_accuracy": 0.9463,
+  "field_accuracy_ci95": 0.0143,
+  "exact_object": 0.785,
+  "exact_object_ci95": 0.0571,
+  "per_field": {
+    "product": 0.795,
+    "direction": 1.0,
+    "magnitude": 1.0,
+    "period": 0.99
+  },
+  "stage": "sft",
+  "model_path": "runs/sft",
+  "eval_seconds": 174.3
+}

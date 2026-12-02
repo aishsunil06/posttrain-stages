@@ -1,0 +1,18 @@
+{
+  "n": 200,
+  "schema_reward": 0.1545,
+  "schema_reward_ci95": 0.0466,
+  "field_accuracy": 0.2,
+  "field_accuracy_ci95": 0.026,
+  "exact_object": 0.0,
+  "exact_object_ci95": 0.0,
+  "per_field": {
+    "product": 0.155,
+    "direction": 0.065,
+    "magnitude": 0.58,
+    "period": 0.0
+  },
+  "stage": "base",
+  "model_path": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "eval_seconds": 297.7
+}

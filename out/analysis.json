@@ -1,0 +1,194 @@
+{
+  "stages": {
+    "base": {
+      "schema_reward": 0.1545,
+      "field_accuracy": 0.2,
+      "field_accuracy_ci95": 0.026,
+      "exact_object": 0.0,
+      "exact_object_ci95": 0.0,
+      "per_field": {
+        "product": 0.155,
+        "direction": 0.065,
+        "magnitude": 0.58,
+        "period": 0.0
+      },
+      "errors": {
+        "product": 169,
+        "direction": 187,
+        "magnitude": 84,
+        "period": 200
+      },
+      "n": 200
+    },
+    "sft": {
+      "schema_reward": 1.0,
+      "field_accuracy": 0.9463,
+      "field_accuracy_ci95": 0.0143,
+      "exact_object": 0.785,
+      "exact_object_ci95": 0.0571,
+      "per_field": {
+        "product": 0.795,
+        "direction": 1.0,
+        "magnitude": 1.0,
+        "period": 0.99
+      },
+      "errors": {
+        "product": 41,
+        "direction": 0,
+        "magnitude": 0,
+        "period": 2
+      },
+      "n": 200
+    },
+    "dpo": {
+      "schema_reward": 0.795,
+      "field_accuracy": 0.6062,
+      "field_accuracy_ci95": 0.0378,
+      "exact_object": 0.065,
+      "exact_object_ci95": 0.0343,
+      "per_field": {
+        "product": 0.65,
+        "direction": 0.795,
+        "magnitude": 0.9,
+        "period": 0.08
+      },
+      "errors": {
+        "product": 70,
+        "direction": 41,
+        "magnitude": 20,
+        "period": 184
+      },
+      "n": 200
+    },
+    "grpo": {
+      "schema_reward": 1.0,
+      "field_accuracy": 0.9463,
+      "field_accuracy_ci95": 0.0143,
+      "exact_object": 0.785,
+      "exact_object_ci95": 0.0571,
+      "per_field": {
+        "product": 0.795,
+        "direction": 1.0,
+        "magnitude": 1.0,
+        "period": 0.99
+      },
+      "errors": {
+        "product": 41,
+        "direction": 0,
+        "magnitude": 0,
+        "period": 2
+      },
+      "n": 200
+    },
+    "grpo-grounded": {
+      "schema_reward": 1.0,
+      "field_accuracy": 0.9463,
+      "field_accuracy_ci95": 0.0147,
+      "exact_object": 0.79,
+      "exact_object_ci95": 0.0566,
+      "per_field": {
+        "product": 0.79,
+        "direction": 0.995,
+        "magnitude": 1.0,
+        "period": 1.0
+      },
+      "errors": {
+        "product": 42,
+        "direction": 1,
+        "magnitude": 0,
+        "period": 0
+      },
+      "n": 200
+    },
+    "grpo-hot": {
+      "schema_reward": 1.0,
+      "field_accuracy": 0.9613,
+      "field_accuracy_ci95": 0.0126,
+      "exact_object": 0.845,
+      "exact_object_ci95": 0.0503,
+      "per_field": {
+        "product": 0.87,
+        "direction": 1.0,
+        "magnitude": 1.0,
+        "period": 0.975
+      },
+      "errors": {
+        "product": 26,
+        "direction": 0,
+        "magnitude": 0,
+        "period": 5
+      },
+      "n": 200
+    },
+    "distil": {
+      "schema_reward": 1.0,
+      "field_accuracy": 0.955,
+      "field_accuracy_ci95": 0.0133,
+      "exact_object": 0.82,
+      "exact_object_ci95": 0.0534,
+      "per_field": {
+        "product": 0.82,
+        "direction": 1.0,
+        "magnitude": 1.0,
+        "period": 1.0
+      },
+      "errors": {
+        "product": 36,
+        "direction": 0,
+        "magnitude": 0,
+        "period": 0
+      },
+      "n": 200
+    }
+  },
+  "reward_spread_after_sft": {
+    "schema_mean": 1.0,
+    "schema_stdev": 0.0,
+    "schema_min": 1.0,
+    "grounding_mean": 0.9385,
+    "grounding_stdev": 0.1211,
+    "grounding_min": 0.7
+  },
+  "grpo_traces": {
+    "grounded": {
+      "steps": 10,
+      "mean_reward_first": 0.9962499976158142,
+      "mean_reward_last": 0.993749996026357,
+      "mean_reward_std": 0.005791868890325229,
+      "mean_frac_groups_zero_std": 0.92333333,
+      "mean_grad_norm": 0.46916862,
+      "max_grad_norm": 4.222140312194824
+    },
+    "grounded-hot": {
+      "steps": 10,
+      "mean_reward_first": 0.9806249976158142,
+      "mean_reward_last": 0.9458333253860474,
+      "mean_reward_std": 0.04413417639831702,
+      "mean_frac_groups_zero_std": 0.71,
+      "mean_grad_norm": 0.52944606,
+      "max_grad_norm": 4.7567925453186035
+    },
+    "schema": {
+      "steps": 10,
+      "mean_reward_first": 1.0,
+      "mean_reward_last": 1.0,
+      "mean_reward_std": 0.0,
+      "mean_frac_groups_zero_std": 1.0,
+      "mean_grad_norm": 0.0,
+      "max_grad_norm": 0.0,
+      "source": "parsed from pipeline.log"
+    }
+  },
+  "dpo_trace": {
+    "steps": 16,
+    "accuracy_first": 0.7,
+    "accuracy_last": 1.0,
+    "margin_first": 0.2682,
+    "margin_last": 2.549,
+    "logps_chosen_first": -0.04344,
+    "logps_chosen_last": -6.122,
+    "logps_chosen_min": -11.66,
+    "logps_rejected_last": -51.67,
+    "source": "parsed from pipeline.log"
+  }
+}

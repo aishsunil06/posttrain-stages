@@ -1,0 +1,18 @@
+{
+  "n": 200,
+  "schema_reward": 0.795,
+  "schema_reward_ci95": 0.0561,
+  "field_accuracy": 0.6062,
+  "field_accuracy_ci95": 0.0378,
+  "exact_object": 0.065,
+  "exact_object_ci95": 0.0343,
+  "per_field": {
+    "product": 0.65,
+    "direction": 0.795,
+    "magnitude": 0.9,
+    "period": 0.08
+  },
+  "stage": "dpo",
+  "model_path": "runs/dpo",
+  "eval_seconds": 184.2
+}

@@ -1,0 +1,41 @@
+stage             schema    field    exact   per-field errors (of n)
+base               0.154    0.200    0.000   product=169  direction=187  magnitude=84  period=200
+sft                1.000    0.946    0.785   product=41  period=2
+dpo                0.795    0.606    0.065   product=70  direction=41  magnitude=20  period=184
+grpo               1.000    0.946    0.785   product=41  period=2
+grpo-grounded      1.000    0.946    0.790   product=42  direction=1
+grpo-hot           1.000    0.961    0.845   product=26  period=5
+distil             1.000    0.955    0.820   product=36
+
+reward headroom on the SFT model's own output (held-out split):
+  schema     mean=1.0000  stdev=0.0000  min=1.0
+  grounding  mean=0.9385  stdev=0.1211  min=0.7
+  -> the schema reward is saturated: zero spread is zero advantage,
+     so GRPO on it has no gradient regardless of step count.
+
+DPO training metrics (what the stage thought of itself):
+  preference accuracy  0.7 -> 1.0
+  reward margin        0.2682 -> 2.549
+  logps/chosen         -0.04344 -> -6.122  (low point -11.66)
+  -> the margin grew by pushing BOTH sides down. The objective was satisfied;
+     the probability of the correct answer was not preserved.
+
+GRPO trace (grounded): 10 logged steps
+  reward                       0.9962499976158142 -> 0.993749996026357
+  mean within-group reward std 0.005791868890325229
+  groups with zero spread      0.92333333
+  mean grad norm               0.46916862   (max 4.222140312194824)
+
+GRPO trace (grounded-hot): 10 logged steps
+  reward                       0.9806249976158142 -> 0.9458333253860474
+  mean within-group reward std 0.04413417639831702
+  groups with zero spread      0.71
+  mean grad norm               0.52944606   (max 4.7567925453186035)
+
+GRPO trace (schema): 10 logged steps
+  reward                       1.0 -> 1.0
+  mean within-group reward std 0.0
+  groups with zero spread      1.0
+  mean grad norm               0.0   (max 0.0)
+
+wrote out/analysis.json

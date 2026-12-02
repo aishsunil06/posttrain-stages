@@ -1,0 +1,23 @@
+[project]
+name = "posttrain-stages"
+version = "0.1.0"
+description = "What each post-training stage buys, measured against a reward that cannot see the answer"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.4",
+    "transformers>=4.46",
+    "trl>=0.12",
+    "peft>=0.13",
+    "datasets>=3.0",
+    "accelerate>=1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,67 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  # Training needs a GPU hour, so CI does not train. It checks the pieces the
+  # results rest on: the reward, the metric, and the dataset properties that
+  # make the two diverge. Those run in under a second and have no model
+  # dependency at all.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test the reward, the metric and the generator
+        run: python -m unittest discover -s tests -v
+
+      - name: Lint
+        run: |
+          python -m pip install --quiet ruff
+          ruff check src tests run_pipeline.py run_eval.py
+
+      - name: Regenerate the dataset and check it is byte-identical
+        run: |
+          python -m pip install --quiet --no-deps .
+          python - <<'PY'
+          import sys; sys.path.insert(0, "src")
+          from pathlib import Path
+          from posttrain.data import build, save
+          import hashlib, tempfile
+          tr, te = build(320, 200)
+          with tempfile.TemporaryDirectory() as d:
+              save(tr, Path(d) / "train.jsonl")
+              new = hashlib.sha256((Path(d) / "train.jsonl").read_bytes()).hexdigest()
+          old = hashlib.sha256(Path("data/train.jsonl").read_bytes()).hexdigest()
+          print("committed:", old)
+          print("regenerated:", new)
+          assert old == new, "data/train.jsonl no longer matches build(320, 200)"
+          PY
+
+      - name: Check the committed results are internally consistent
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a = json.loads(Path("out/analysis.json").read_text())
+          # The claim the repository is built on: the schema reward is
+          # saturated after SFT, so the RL stage on it had no gradient.
+          sp = a["reward_spread_after_sft"]
+          assert sp["schema_stdev"] == 0.0, sp
+          t = a["grpo_traces"]["schema"]
+          assert t["mean_grad_norm"] == 0.0, t
+          assert t["mean_frac_groups_zero_std"] == 1.0, t
+          # And that the stage therefore changed nothing.
+          assert a["stages"]["grpo"]["exact_object"] == a["stages"]["sft"]["exact_object"]
+          sig = {(r["a"], r["b"]): r for r in json.loads(Path("out/significance.json").read_text())}
+          assert sig[("sft", "grpo")]["a_right_b_wrong"] == 0
+          assert sig[("sft", "grpo")]["b_right_a_wrong"] == 0
+          assert sig[("sft", "grpo-hot")]["significant_at_05"] is True
+          print("committed results are self-consistent")
+          PY
